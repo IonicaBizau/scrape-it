@@ -2,7 +2,8 @@
 
 You can see below the API reference of this module.
 
-### `scrapeIt(url, opts, cb)`
+### `scrapeIt(url, opts, cb)` <sup><small><kbd>function</kbd></small></sup>
+
 A scraping module for humans.
 
 #### Params
@@ -12,12 +13,14 @@ A scraping module for humans.
 
 #### Return
 - **Promise** A promise object resolving with:
+
   - `data` (Object): The scraped data.
   - `$` (Function): The Cheeerio function. This may be handy to do some other manipulation on the DOM, if needed.
   - `response` (Object): The response object.
   - `body` (String): The raw body as a string.
 
-### `scrapeIt.scrapeHTML($, opts)`
+### `scrapeIt.scrapeHTML($, opts)` <sup><small><kbd>function</kbd></small></sup>
+
 Scrapes the data in the provided element.
 
 For the format of the selector, please refer to the [Selectors section of the Cheerio library](https://github.com/cheeriojs/cheerio#-selector-context-root-)
@@ -25,6 +28,7 @@ For the format of the selector, please refer to the [Selectors section of the Ch
 #### Params
 - **Cheerio** `$`: The input element.
 - **Object** `opts`: An object containing the scraping information.
+
   If you want to scrape a list, you have to use the `listItem` selector:
 
    - `listItem` (String): The list item selector.
@@ -84,8 +88,7 @@ For the format of the selector, please refer to the [Selectors section of the Ch
   }
   ```
 
-  If you want to collect specific data from the page, just use the same
-  schema used for the `data` field.
+  If you want to collect specific data from the page, just use the same schema used for the `data` field.
 
   **Example**:
   ```js
