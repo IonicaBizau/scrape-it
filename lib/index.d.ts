@@ -14,6 +14,7 @@ declare namespace scrapeIt {
         closest?: string;
         eq?: number;
         texteq?: number;
+        or?: Array<string | ScrapeOptionElement>;
     }
 
     export interface ScrapeOptionList {

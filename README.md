@@ -217,6 +217,9 @@ For the format of the selector, please refer to the [Selectors section of the Ch
            Overwrites the `how` key.
          - `listItem` (Object): An object, keeping the recursive schema of
            the `listItem` object. This can be used to create nested lists.
+         - `or` (Array): A list of alternative field options (objects or
+           selectors), relative to the selected element. The value of the
+           first alternative returning a non-empty value is used.
 
   **Example**:
   ```js
@@ -240,6 +243,12 @@ For the format of the selector, please refer to the [Selectors section of the Ch
                  selector: ".upperNode"
                , closest: "div"
                , convert: x => x.length
+             }
+           , url: {
+                 or: [
+                     { attr: "href" }
+                   , { selector: "a", attr: "href" }
+                 ]
              }
          }
      }

@@ -178,6 +178,44 @@ tester.describe("scrape-it", async t => {
         cb();
     });
 
+    await t.it("or alternatives", async cb => {
+        const html = `
+            <a class="itemA" href="https://example.com"><span>example.com</span></a>
+            <a class="itemA" href="https://example.net"><span>example.net</span></a>
+            <div class="itemB"><a href="https://example.org"><span>example.org</span></a></div>
+            <div class="itemB"><a href="https://example.edu">example.edu</a></div>
+        `
+        const data = scrapeIt.scrapeHTML(html, {
+            items: {
+                listItem: ".itemA, .itemB"
+              , data: {
+                    title: {
+                        or: ["span", {}]
+                    }
+                  , url: {
+                        or: [
+                            { attr: "href" }
+                          , { selector: "a", attr: "href" }
+                        ]
+                    }
+                }
+            }
+          , missing: {
+                or: [".foo", ".bar"]
+            }
+        })
+        t.expect(data).toEqual({
+            items: [
+                { title: "example.com", url: "https://example.com" }
+              , { title: "example.net", url: "https://example.net" }
+              , { title: "example.org", url: "https://example.org" }
+              , { title: "example.edu", url: "https://example.edu" }
+            ]
+          , missing: ""
+        });
+        cb();
+    });
+
     await t.it("end", () => {
         process.exit();
     });
